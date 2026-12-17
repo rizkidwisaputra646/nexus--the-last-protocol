@@ -64,7 +64,11 @@ export default function MainMenu() {
       {credits && (
         <Panel title="Kredit" onClose={() => setCredits(false)}>
           <p className="text-sm leading-relaxed">
-            NEXUS: The Last Protocol — Edisi Lengkap (Prolog + Bab 1–5 + Final Boss).<br />
+            <strong className="text-[#37d6f0]">Dibuat oleh: Rizki Dwi Saputra</strong>
+            <br />
+            <br />
+            NEXUS: The Last Protocol — Edisi Lengkap (Prolog + Bab 1–5 + Final Boss).
+            <br />
             Dibangun dengan Next.js, Phaser 3, React, Tailwind CSS, IndexedDB, dan Web Audio API. Seluruh aset visual dan audio dihasilkan secara prosedural.
             Terminal virtual adalah simulasi aman dan tidak pernah menyentuh sistem asli Anda.
           </p>

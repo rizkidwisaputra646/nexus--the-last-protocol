@@ -1,0 +1,55 @@
+@import "tailwindcss";
+
+:root {
+  --ink: #04061a;
+  --bg: #060a1c;
+  --panel: rgba(8, 13, 40, 0.95);
+  --panel-solid: #0a1030;
+  --line: #23407a;
+  --line-hi: #37d6f0;
+  --text: #cfe8ff;
+  --muted: #6b86a8;
+  --cyan: #37d6f0;
+  --green: #5fe39a;
+  --amber: #f0b429;
+  --red: #e03a4a;
+  --magenta: #d65be8;
+  --font-ui: "Rajdhani", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "Share Tech Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+html, body { height: 100%; margin: 0; overflow: hidden; background: var(--bg); color: var(--text); }
+body { font-family: var(--font-mono); font-size: 14px; }
+canvas { image-rendering: pixelated; display: block; outline: none; }
+button { font-family: inherit; }
+::selection { background: rgba(55, 214, 240, 0.3); }
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-thumb { background: #23407a; }
+::-webkit-scrollbar-track { background: #060a1c; }
+
+.font-ui { font-family: var(--font-ui); }
+
+@layer components {
+/* Flat panels: 1px border, tiny corner brackets, no gradients. */
+.nx-panel { position: relative; background: var(--panel); border: 1px solid var(--line); box-shadow: 0 0 0 1px var(--ink); }
+.nx-panel::before, .nx-panel::after { content: ""; position: absolute; width: 8px; height: 8px; border: 2px solid var(--line-hi); pointer-events: none; }
+.nx-panel::before { top: -2px; left: -2px; border-right: 0; border-bottom: 0; }
+.nx-panel::after { bottom: -2px; right: -2px; border-left: 0; border-top: 0; }
+
+.nx-title { font-family: var(--font-ui); font-weight: 700; text-transform: uppercase; letter-spacing: 0.22em; color: var(--cyan); }
+.nx-btn { background: #0c1446; border: 1px solid #2c4fa8; color: var(--text); font-family: var(--font-ui); font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
+.nx-btn:hover:not(:disabled) { border-color: var(--cyan); color: var(--cyan); }
+.nx-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+.nx-btn:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid var(--cyan); outline-offset: 1px; }
+.nx-slot { background: #070c2a; border: 1px solid #1c3266; }
+.nx-slot.sel { border-color: var(--cyan); box-shadow: inset 0 0 0 1px rgba(55, 214, 240, 0.25); }
+.nx-cap { display: inline-flex; align-items: center; justify-content: center; min-width: 22px; height: 22px; padding: 0 5px; background: #1b3f8a; border: 1px solid var(--cyan); border-bottom-width: 3px; color: #fff; font-family: var(--font-ui); font-weight: 700; font-size: 14px; }
+}
+
+/* Opacity-animated static layer: composited on the GPU, no per-frame repaint. */
+@keyframes emergency { 0%, 100% { opacity: 0; } 50% { opacity: 1; } }
+.emergency { box-shadow: inset 0 0 110px 14px rgba(224, 58, 74, 0.2); animation: emergency 3.2s ease-in-out infinite; will-change: opacity; }
+@keyframes toast-in { from { opacity: 0; transform: translateX(-6px); } to { opacity: 1; transform: none; } }
+.toast { animation: toast-in 0.2s ease-out; }
+@keyframes bob { 50% { transform: translateY(2px); } }
+.bob { animation: bob 0.9s ease-in-out infinite; }

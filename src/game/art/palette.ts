@@ -1,0 +1,40 @@
+/**
+ * Single source of truth for colour. Primary: navy / blue / cyan.
+ * Accents are deliberately rare: magenta, red (danger), green (ok), amber (pickups).
+ */
+export const P = {
+  ink: '#04061a', // outline colour for every sprite
+  void: '#060a1c',
+  navy900: '#0a1030',
+  navy800: '#10193f',
+  navy700: '#17234f',
+  navy600: '#1f3069',
+  blue500: '#2c4fa8',
+  blue400: '#3b6fd6',
+  steel700: '#2a3558',
+  steel600: '#38476f',
+  steel500: '#4c5f8e',
+  steel400: '#6b80b3',
+  steel300: '#93a8d6',
+  cyan600: '#0e8fb3',
+  cyan500: '#19b6d8',
+  cyan400: '#37d6f0',
+  cyan300: '#8cecfa',
+  white: '#e8f4ff',
+  magenta700: '#6a1b7e',
+  magenta500: '#b02bc4',
+  magenta400: '#d65be8',
+  red600: '#a11d2b',
+  red500: '#e03a4a',
+  red400: '#ff6b78',
+  green600: '#1f7a4f',
+  green500: '#2fb36b',
+  green400: '#5fe39a',
+  amber600: '#b8791a',
+  amber500: '#f0b429',
+  amber300: '#ffe08a',
+  skinA: '#f2c9a3',
+  skinB: '#d9a37a',
+  skinC: '#a8714a',
+  skinShade: 'rgba(120,60,40,0.35)',
+} as const;
